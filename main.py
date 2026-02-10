@@ -13,10 +13,9 @@ def load_model(model_name):
     model_files = {
         "KNN": "pipeline_knn.joblib",
         "LogisticRegression": "pipeline_lr.joblib",
-        "RandomForest": "pipeline_rf.joblib",
         "XGBoost": "pipeline_xgb.joblib"
     }
-    return joblib.load(model_files[model_name])
+    return joblib.load(model_files[model_name])#"RandomForest": "pipeline_rf.joblib"
 
 @st.cache_data
 def load_data():
@@ -124,4 +123,5 @@ if st.session_state.sample_idx is not None:
     if prediction == actual_label:
         st.success("🎉 預測正確！該模型成功捕捉到樣本特徵。")
     else:
+
         st.error("❌ 預測失誤。這反映了模型在邊際樣本上的侷限性。")
